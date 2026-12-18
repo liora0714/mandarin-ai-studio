@@ -1,0 +1,680 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>華語放送局 · 華語教學工具</title>
+<style>
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: auto;
+    padding: 0 22px 36px;
+    max-width: 1160px;
+    background: #f5f4ff;
+    color: #242044;
+    font: 16px/1.7 system-ui, "Noto Sans TC", sans-serif
+}
+
+header,
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+header {
+    padding: 22px 0
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+header a {
+    font-weight: 900;
+    font-size: 22px
+}
+
+small,
+.sub {
+    font: bold 12px/1.6 monospace;
+    letter-spacing: 1.4px
+}
+
+header b {
+    background: #30265a;
+    color: #edff81;
+    padding: 6px 10px;
+    border-radius: 13px;
+    margin-right: 9px
+}
+
+section,
+article,
+details {
+    border-radius: 22px;
+    border: 1px solid #dcd9f1;
+    margin-bottom: 20px;
+    background: white;
+    padding: 22px
+}
+
+section {
+    background: #4c37bc;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 29px 32px
+}
+
+section small {
+    color: #edff81
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0 0 8px
+}
+
+h1 {
+    font-size: clamp(26px, 4vw, 43px);
+    line-height: 1.4;
+    margin: 9px 0
+}
+
+section svg {
+    position: absolute;
+    right: 5%;
+    top: 4px;
+    width: 226px
+}
+
+textarea,
+input,
+select,
+button,
+.btn {
+    max-width: 100%;
+    font: inherit;
+    border: 1px solid #cfcaea;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: white;
+    color: inherit
+}
+
+select {
+    color: #292449
+}
+
+textarea,
+input {
+    display: block;
+    width: 100%;
+    margin: 8px 0 12px;
+    resize: vertical;
+    color: #292449
+}
+
+section textarea {
+    position: relative;
+    margin-top: 25px
+}
+
+button,
+.btn {
+    cursor: pointer;
+    font-weight: 700;
+    display: inline-block;
+    border: 0;
+    background: #5037bc;
+    color: white
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(.92)
+}
+
+.soft {
+    background: #eeecff;
+    color: #48369b
+}
+
+.lime {
+    background: #e2fa79;
+    color: #232047
+}
+
+.group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+    gap: 14px;
+    margin: 14px 0 22px
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    border: 1px solid #dfdbf6;
+    transition: .18s;
+    padding: 19px
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px #35248514;
+    border-color: #6d55ca
+}
+
+.card i {
+    display: inline-grid;
+    place-items: center;
+    font: 900 21px monospace;
+    background: #eeeaff;
+    color: #5434c1;
+    width: 50px;
+    height: 43px;
+    border-radius: 12px
+}
+
+.new i {
+    background: #e6f8aa;
+    color: #2c4520
+}
+
+.card h3 {
+    margin-top: 12px
+}
+
+.card p,
+footer {
+    color: #645f80;
+    font-size: 15px
+}
+
+.card small {
+    color: #736e8c
+}
+
+label,
+summary {
+    font-weight: bold;
+    cursor: pointer
+}
+
+.sheet {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    padding: 17px 0;
+    line-height: 2
+}
+
+.sheet+.sheet {
+    border-top: 2px dashed #ccc6e9
+}
+
+#out:empty,
+[hidden] {
+    display: none !important
+}
+
+#out {
+    border-top: 5px solid #644bd5
+}
+
+.lab {
+    background: #f2f1ff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 15px;
+    overflow-wrap: anywhere
+}
+
+.lab button {
+    margin: 4px
+}
+
+.lab p {
+    margin: 10px 0
+}
+
+canvas {
+    display: block;
+    width: min(100%, 500px);
+    margin: 12px auto;
+    border-radius: 15px
+}
+
+.note {
+    color: #675994;
+    font-size: 14px;
+    margin: 10px 0
+}
+
+button:disabled {
+    opacity: .4
+}
+
+audio {
+    width: 100%
+}
+
+#msg {
+    color: #48298b;
+    font-weight: bold
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #fd8d42
+}
+
+@media(max-width:780px) {
+    body {
+        padding-inline: 13px
+    }
+
+    section,
+    article {
+        padding: 16px
+    }
+
+    section svg,
+    header small {
+        display: none
+    }
+
+    section textarea {
+        margin-top: 13px
+    }
+
+    button,
+    .btn,
+    select {
+        padding: 9px 11px
+    }
+
+    .sub {
+        letter-spacing: 0
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 0
+    }
+
+    body>*:not(#out),
+    #out>*:not(.sheet) {
+        display: none !important
+    }
+
+    #out {
+        border: none;
+        padding: 0
+    }
+
+    .sheet+.sheet {
+        break-before: page;
+        border: none
+    }
+}
+</style>
+<header><a id="brand" href="#"><b>◖)))</b>華語放送局　<small>MANDARIN FM</small></a><button class="soft" id="clear">重設教材</button></header>
+<section>
+<svg viewBox="0 0 260 160" aria-hidden="true"><g transform="rotate(-7 130 80)" stroke="#292149" stroke-width="5"><path d="M45 55L185 9" stroke="#fff"/><rect x="24" y="44" width="208" height="104" rx="20" fill="#231c50"/><rect x="24" y="37" width="208" height="104" rx="20" fill="#e2fa79"/><circle cx="82" cy="89" r="40" fill="#957cff"/><circle cx="82" cy="89" r="24" fill="#5038b8"/><circle cx="82" cy="89" r="12" fill="white"/><rect x="137" y="58" width="76" height="26" fill="white" rx="6"/><path d="M147 70h55M172 60v21" stroke-width="3"/><circle cx="153" cy="110" r="12" fill="#ff936b"/><circle cx="195" cy="110" r="12" fill="#fff"/></g><path d="M220 20l12-14m-1 25l23-7M9 84l-4-16" stroke="#f9cbfb" stroke-width="6" stroke-linecap="round"/></svg>
+<small id="onair">● ON AIR　／　課堂電台</small><h1 id="heading">讓課文開口說話。</h1><div id="intro">從一段對話出發，帶學生聽懂、重組，再自己說一遍。</div>
+<textarea id="text" rows="3" maxlength="4200" aria-label="共用課文" placeholder="貼上新課文或選用下方示範。對話可每人一句，分行輸入。"></textarea>
+<div class="bar"><div class="group"><select id="level" aria-label="學習程度"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><select id="rate" aria-label="語速"><option value=".7">慢速 0.7×</option><option value=".9" selected>練習 0.9×</option><option value="1">原速 1×</option></select></div><div class="group"><button id="sample" class="soft">換示範</button><button class="lime" id="listen">▷ 試聽</button><button class="soft" id="stop">停止</button></div></div></section>
+<div id="status" role="status" style="position:sticky;top:0;background:#ffefcc;z-index:3"></div><div id="panel"></div><article id="out" aria-live="polite"></article>
+<footer>朗讀使用裝置提供的華語語音，部分語音需連網。共用課文暫存於本分頁，請先移除個資。<span id="cloud"></span></footer>
+<script>
+const PAGE = 10,
+    CLOUD = "";
+const $ = id => document.getElementById(id),
+    v = id => $(id).value.trim(),
+    T = () => v('text'),
+    L = () => v('level'),
+    easy = () => L().startsWith('A'),
+    esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'),
+    nl = '\n';
+const demos = ['請問，這班公車到火車站嗎？\n會到，請在第三站下車。\n下車以後，要走多久？\n往右走五分鐘就到了。', '我想要一杯冰紅茶，少糖去冰。\n今天紅茶賣完了，換綠茶可以嗎？\n可以，請問一杯多少錢？\n一杯三十五元。', '星期五晚上，我們一起去看電影吧！\n我得先去圖書館還書。\n那我們七點半在車站見，好嗎？\n好，我會帶兩張電影票。'];
+const tools = [
+    ['生詞幻燈片', '為每個詞安排聽音猜義、搭配與回想。'],
+    ['語法導播室', '從真實對話切入，設計句型簡報。'],
+    ['圖像點唱機', '做一張可揭曉答案的生詞 PNG 圖卡。'],
+    ['詞彙查核臺', '標出課文中的待查詞，對照國教院詞表。'],
+    ['雙人接線員', '把對話拆成互補的資訊差 A、B 卷。'],
+    ['聽寫修理站', '逐句盲聽，找出漏字、多字與替換字。'],
+    ['聲調偵探', '聽辨同音節不同聲調，記下易混淆的音。'],
+    ['句子混音臺', '打散語塊，點選重組，再聽原句。'],
+    ['說話有分寸', '依對象和場合，練習請求、拒絕和提醒。'],
+    ['跟讀錄音棚', '按語意停頓，逐段跟讀並回聽自己的聲音。']
+];
+const link = i => PAGE < 0 ? '#' + (i || '') : (i ? 'tool' + i : 'index') + '.html',
+    p = $('panel'),
+    o = $('out');
+let n, filter = 0,
+    rec, stream, clip, token = 0;
+$('brand').href = link(0);
+if (CLOUD) $('cloud').innerHTML = ' <a class="btn" target="_blank" rel="noopener" href="' + esc(CLOUD) + '">AI 聽力編劇 ↗</a>';
+
+function save() {
+    try {
+        sessionStorage.setItem('radioV1', JSON.stringify([$('text').value, L(), v('rate')]))
+    } catch {}
+}
+$('text').value = demos[0];
+try {
+    let a = JSON.parse(sessionStorage.getItem('radioV1'));
+    if (a)['text', 'level', 'rate'].forEach((s, i) => $(s).value = a[i])
+} catch {}
+
+function stop() {
+    token++;
+    window.speechSynthesis?.cancel();
+    $('status').textContent = '';
+    $('audio')?.pause()
+}
+
+function speak(s) {
+    stop();
+    if (!s) return fail('請先貼上文字。');
+    if (!window.speechSynthesis) return fail('裝置不支援朗讀，請改用教師示範。');
+    let id = token,
+        queue = s.match(/[\s\S]{1,130}/g);
+
+    function next() {
+        if (id !== token || !queue.length) return;
+        let u = new SpeechSynthesisUtterance(queue.shift());
+        u.lang = 'zh-TW';
+        u.rate = +v('rate');
+        let voices = speechSynthesis.getVoices(),
+            voice = voices.find(a => /^zh[-_]TW/i.test(a.lang)) || voices.find(a => /^zh[-_]CN/i.test(a.lang));
+        if (voice) u.voice = voice;
+        u.onend = next;
+        u.onerror = () => {
+            if (id === token) fail('朗讀未成功，請確認裝置已安裝中文語音，或由教師朗讀。')
+        };
+        speechSynthesis.speak(u)
+    }
+    next()
+}
+
+function fail(s) {
+    $('status').textContent = s
+}
+$('listen').onclick = () => speak(T());
+$('stop').onclick = stop;
+const lines = () => T().split(/(?<=[。！？!?])|\n+/).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s)),
+    split = s => s.split(/[，、,；;\s]+/).filter(Boolean),
+    uniq = a => [...new Set(a)];
+
+function segments(s) {
+    return Intl.Segmenter ? [...new Intl.Segmenter('zh-TW', {
+        granularity: 'word'
+    }).segment(s)].map(i => i.segment).filter(i => i.trim()) : Array.from(s)
+}
+const words = () => uniq(segments(T()).filter(x => /[\p{L}\p{N}]/u.test(x) && x.length > 1)).slice(0, 9),
+    field = (name, s, id = 'x') => '<label for="' + id + '">' + name + '</label><textarea id="' + id + '" rows="2">' + esc(s) + '</textarea>',
+    select = (name, a, id = 'x') => '<label for="' + id + '">' + name + '　</label><select id="' + id + '">' + a.map(s => '<option>' + esc(s) + '</option>').join('') + '</select>';
+
+function cards(f) {
+    filter = f;
+    p.innerHTML = '<div class="bar"><h2>選擇頻道</h2><div class="group">' + ['全部 10', '備課 05', '互動 05'].map((s, i) => '<button class="' + (i === f ? '' : 'soft') + '" onclick="cards(' + i + ')">' + s + '</button>').join('') + '</div></div><div class="grid">' + tools.map(([t, d], i) => f && f !== (i < 5 ? 1 : 2) ? '' : '<a href="' + link(i + 1) + '" class="card ' + (i >= 5 ? 'new' : '') + '"><div class="bar"><i>' + String(i + 1).padStart(2, '0') + '</i><small>' + (i < 5 ? '備課工具' : '自創互動') + '　↗</small></div><h3>' + t + '</h3><p>' + d + '</p></a>').join('') + '</div><details><summary>備課小抄　／　第一次試用</summary>先點「試聽」確認中文語音，再進入 06 做逐句聽寫。選 08 還原語序，最後到 10 錄下自己的版本。07、09 另用精選題庫。列印前請確認分頁，教師解答另發。</details>'
+}
+const icons = {
+    '公車': '🚌',
+    '火車站': '🚉',
+    '火車': '🚆',
+    '走': '🚶',
+    '紅茶': '🧋',
+    '綠茶': '🍵',
+    '電影': '🎬',
+    '書': '📚',
+    '電影票': '🎟️',
+    '雨傘': '☂️',
+    '下雨': '🌧️',
+    '飛機': '✈️',
+    '腳踏車': '🚲',
+    '手機': '📱',
+    '水': '💧',
+    '麵包': '🍞',
+    '貓': '🐈',
+    '狗': '🐕',
+    '早餐': '🍳',
+    '蘋果': '🍎'
+};
+const tone = [
+    ['媽', '麻', '馬', '罵', 'mā', 'má', 'mǎ', 'mà'],
+    ['衣', '移', '椅', '億', 'yī', 'yí', 'yǐ', 'yì'],
+    ['湯', '糖', '躺', '燙', 'tāng', 'táng', 'tǎng', 'tàng'],
+    ['掰', '白', '百', '拜', 'bāi', 'bái', 'bǎi', 'bài'],
+    ['貓', '毛', '卯', '帽', 'māo', 'máo', 'mǎo', 'mào'],
+    ['詩', '十', '史', '市', 'shī', 'shí', 'shǐ', 'shì']
+];
+const social = [
+    ['向老師借講義', '把講義給我。', '老師您好，我昨天請假，方便借我看一下講義嗎？', '你有昨天的講義嗎？借我看一下好嗎？', '稱呼對方，簡述原因，再詢問是否方便。'],
+    ['婉拒同事聚餐', '我不要去。', '謝謝你邀請我，可惜今晚有事，下次再一起去好嗎？', '今晚不行耶，下次約！', '先回應邀請，再交代限制，也可以另約。'],
+    ['請鄰座降低音量', '安靜一點！', '不好意思，我在聽線上課程，可以請您小聲一點嗎？', '我在上課，可以小聲一點嗎？謝啦！', '指出具體需要，避免直接指責對方。'],
+    ['提醒主管回覆', '你怎麼還沒回？', '不好意思，想跟您確認一下，週五前方便回覆嗎？', '上次那件事，週五前能回我嗎？', '給出時間，讓對方有協調的空間。'],
+    ['向店員確認找零', '你找錯了！', '不好意思，我剛才付了一百元，可以幫我再看一次嗎？', '剛剛好像少找了十元，我們算一下好嗎？', '先核對事實，保留雙方修正的空間。']
+];
+
+function cleanup() {
+    stop();
+    if (rec?.state === 'recording') rec.stop();
+    stream?.getTracks().forEach(t => t.stop());
+    if (clip) URL.revokeObjectURL(clip);
+    clip = null
+}
+
+function show() {
+    cleanup();
+    $('text').hidden = false;
+    o.innerHTML = '';
+    n = PAGE < 0 ? Number(location.hash.slice(1)) : PAGE;
+    if (!tools[n - 1]) n = 0;
+    $('heading').textContent = n ? tools[n - 1][0] : '讓課文開口說話。';
+    $('intro').textContent = n ? tools[n - 1][1] : '從一段對話出發，帶學生聽懂、重組，再自己說一遍。';
+    $('onair').textContent = n ? '● CH ' + String(n).padStart(2, '0') + '　／　' + (n > 5 ? '互動練習' : '備課工具') : '● ON AIR　／　課堂電台';
+    if (!n) return cards(filter);
+    let a = words(),
+        key = Object.keys(icons).sort((a, b) => b.length - a.length).find(k => T().includes(k)) || a[0] || '',
+        s = a.join('、');
+    let forms = [field('要教的詞（用頓號分開）', s), field('語法焦點', T().includes('以後') ? '……以後，……' : T().includes('可以') ? '可以……嗎？' : '……吧') + select('簡報長度', ['6 頁', '8 頁'], 'count'), field('圖卡詞語', key) + field('自訂表情圖示（可留空）', '', 'icon') + '<label>或選擇自己的圖片 <input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>', field('核對詞語（用頓號分開）', s), field('每行一則資訊，可直接編輯', lines().join(nl)), select('聽寫範圍', ['逐句', '短語（逗號處停頓）']), select('聲調範圍', ['一至四聲', '二聲與三聲', '一聲與四聲']), field('每行一句，斜線可指定語塊', lines().map(t => segments(t).join('/')).join(nl)), select('情境', social.map(x => x[0])) + field('改寫的原話（選填）', '', 'own'), field('斜線代表停頓，可自行調整', T().split(/[，。？！；\n]+/).filter(Boolean).join('／'))];
+    p.innerHTML = '<article><div class="bar"><a href="' + link(0) + '">← 全部頻道</a><small>FM / ' + n + '</small></div><br>' + forms[n - 1] + '<p></p><button id="run">' + ['產生生詞提示詞', '產生語法提示詞', '製作圖卡', '開始查核', '製作雙人任務', '開始聽寫', '開始辨音', '打散語塊', '產生挑戰', '進入錄音棚'][n - 1] + '</button></article>';
+    $('run').onclick = run
+}
+window.onhashchange = () => {
+    show();
+    scrollTo(0, 0)
+};
+window.onpagehide = cleanup;
+window.onpageshow = e => {
+    if (e.persisted) show()
+};
+$('sample').onclick = () => {
+    $('text').value = demos[(demos.indexOf(T()) + 1) % demos.length];
+    save();
+    show()
+};
+$('clear').onclick = () => {
+    if (confirm('清空目前課文和練習？')) {
+        $('text').value = '';
+        save();
+        show()
+    }
+};
+$('text').oninput = () => {
+    save();
+    show()
+};
+$('level').onchange = () => {
+    save();
+    cleanup();
+    o.innerHTML = ''
+};
+$('rate').onchange = save;
+
+function dl(url, name) {
+    let a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click()
+}
+
+function output(arr, lab = '') {
+    o.innerHTML = '<div class="bar"><h3>本次教材</h3><div class="group"><button class="soft" id="copy">複製</button><button class="soft" id="txt">TXT</button><button onclick="print()">列印／PDF</button></div></div>' + lab + arr.map(t => '<div class="sheet">' + esc(t) + '</div>').join('');
+    let content = arr.join('\n\n');
+    $('copy').onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(content);
+            $('copy').textContent = '已複製'
+        } catch {
+            prompt('請手動複製', content)
+        }
+    };
+    $('txt').onclick = () => {
+        let u = URL.createObjectURL(new Blob(['\ufeff' + content], {
+            type: 'text/plain;charset=utf-8'
+        }));
+        dl(u, tools[n - 1][0] + '.txt');
+        setTimeout(() => URL.revokeObjectURL(u), 3000)
+    };
+    o.scrollIntoView({
+        block: 'start'
+    })
+}
+
+function shuffle(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]]
+    }
+    return a
+}
+
+function lab(html) {
+    o.innerHTML = '<div class="lab">' + html + '<p id="msg" role="status"></p></div>';
+    o.scrollIntoView({
+        block: 'start'
+    })
+}
+
+function msg(s) {
+    $('msg').textContent = s
+}
+const norm = s => s.replace(/[\s\p{P}]/gu, '');
+
+function diff(a, b) {
+    let x = [...norm(a)],
+        y = [...norm(b)],
+        m = x.length,
+        k = y.length;
+    if (m > 450 || k > 450) return '句子太長，請改用短語模式或先分行。';
+    let d = Array.from({
+        length: m + 1
+    }, (_, i) => Array.from({
+        length: k + 1
+    }, (_, j) => i + j));
+    for (let i = 1; i <= m; i++)
+        for (let j = 1; j <= k; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    let l = [],
+        i = m,
+        j = k;
+    while (i || j) {
+        if (i && j && x[i - 1] === y[j - 1]) {
+            i--;
+            j--
+        } else if (i && j && d[i][j] === 1 + d[i - 1][j - 1]) {
+            l.push('第' + i + '字「' + y[--j] + '」→「' + x[--i] + '」')
+        } else if (i && d[i][j] === 1 + d[i - 1][j]) {
+            l.push('第' + i + '字漏了「' + x[--i] + '」')
+        } else l.push('多了「' + y[--j] + '」')
+    }
+    return l.length ? l.reverse().join('、') : '完全正確！'
+}
+async function run() {
+    cleanup();
+    o.innerHTML = '';
+    let x = v('x'),
+        w = uniq(split(x)),
+        rows = x.split(/\n+/).map(t => t.trim()).filter(Boolean),
+        level = L() + ' 華語班',
+        guide = easy() ? '使用短句和圖片提示，一次只教一個意思。' : '加入語體對比、自然語速和追問，要求說明理由。';
+    if (!x) return fail('請先填入目標內容。');
+    let chunks = x.split(/[／\/\n]+/).map(t => t.trim()).filter(Boolean);
+    if (!chunks.length) return fail('請輸入跟讀內容。');
+    lab('<h2>分段跟讀</h2><div id="clips"></div><p>點選語塊試聽，錄音前請先取得在場者同意。錄音最多 60 秒，僅在本機處理，切換工具前請下載。</p><button id="record">開始錄音</button><button id="finish" disabled>停止錄音</button><audio id="audio" controls hidden></audio><a class="btn" id="download" hidden>儲存錄音</a><p>回聽自評　<label><input style="width:auto;display:inline" type="checkbox">停頓自然</label>　<label><input style="width:auto;display:inline" type="checkbox">聲調清楚</label></p>');
+    for (let t of chunks) {
+        let b = document.createElement('button');
+        b.textContent = t;
+        b.onclick = () => speak(t);
+        $('clips').append(b)
+    }
+    let btn = $('record'),
+        end = $('finish');
+    btn.onclick = async () => {
+        stop();
+        btn.disabled = true;
+        try {
+            if (!window.MediaRecorder || !navigator.mediaDevices) throw Error();
+            let s = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+            if (!btn.isConnected) {
+                s.getTracks().forEach(t => t.stop());
+                return
+            }
+            stream = s;
+            let mr = rec = new MediaRecorder(s),
+                parts = [];
+            mr.ondataavailable = e => parts.push(e.data);
+            mr.onstop = () => {
+                s.getTracks().forEach(t => t.stop());
+                if (!btn.isConnected) return;
+                if (clip) URL.revokeObjectURL(clip);
+                clip = URL.createObjectURL(new Blob(parts, {
+                    type: mr.mimeType
+                }));
+                $('audio').src = $('download').href = clip;
+                $('download').download = 'FM.' + (mr.mimeType.includes('mp4') ? 'm4a' : mr.mimeType.includes('ogg') ? 'ogg' : 'webm');
+                $('download').hidden = $('audio').hidden = false;
+                btn.disabled = false;
+                end.disabled = true;
+                msg('錄音完成，可以回聽。')
+            };
+            mr.start();
+            msg('● 錄音中');
+            end.disabled = false;
+            end.onclick = () => {
+                if (mr.state === 'recording') mr.stop()
+            };
+            setTimeout(() => {
+                if (mr.state === 'recording') mr.stop()
+            }, 60000)
+        } catch {
+            stream?.getTracks().forEach(t => t.stop());
+            btn.disabled = false;
+            if (btn.isConnected) msg('無法使用麥克風。請在 HTTPS 網址允許錄音，或用手機錄音機跟讀。')
+        }
+    }
+}
+show()
+</script></html>
